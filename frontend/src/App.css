@@ -1,0 +1,263 @@
+/* App-specific styles */
+
+.app-container {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Snowflakes container */
+.snowflakes-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* Header styles */
+header {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Panel hover effects */
+.glass-card {
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(217, 70, 239, 0.3);
+}
+
+/* Chat panel mask for fade effect */
+.chat-fade-mask {
+  mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+}
+
+/* Roulette wheel customizations */
+.wheel-container {
+  perspective: 1000px;
+}
+
+.wheel-container > div {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Winner card glow animation */
+@keyframes winner-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(217, 70, 239, 0.4),
+                0 0 40px rgba(217, 70, 239, 0.2),
+                inset 0 0 20px rgba(217, 70, 239, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(217, 70, 239, 0.6),
+                0 0 60px rgba(217, 70, 239, 0.3),
+                inset 0 0 30px rgba(217, 70, 239, 0.15);
+  }
+}
+
+.winner-card {
+  animation: winner-glow 2s ease-in-out infinite;
+}
+
+/* Badge animations */
+.badge-vip,
+.badge-mod,
+.badge-sub {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Tab active state */
+[data-state="active"] {
+  background: linear-gradient(135deg, #d946ef, #ec4899) !important;
+}
+
+/* Custom scrollbar for all scroll areas */
+[data-radix-scroll-area-viewport] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+[data-radix-scroll-area-viewport]::-webkit-scrollbar {
+  width: 6px;
+}
+
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Dialog overlay */
+[data-radix-portal] [data-state="open"] {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dialog content animation */
+[role="dialog"] {
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .app-container main {
+    padding-top: 6rem;
+  }
+  
+  header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* OBS Mode specific styles */
+.obs-mode .glass-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.obs-mode header,
+.obs-mode [data-testid="left-panel"],
+.obs-mode [data-testid="right-panel"],
+.obs-mode [data-testid="chat-panel"] {
+  display: none !important;
+}
+
+.obs-mode [role="dialog"] {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+/* Light theme adjustments */
+.theme-light {
+  color: #1f1f1f;
+}
+
+.theme-light .glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.theme-light .chat-message {
+  background: rgba(255, 255, 255, 0.3);
+  color: #1f1f1f;
+}
+
+.theme-light header {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.theme-light .btn-ghost {
+  color: #1f1f1f;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.theme-light .btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.theme-light .glass-input {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1f1f1f;
+}
+
+.theme-light .glass-input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Select content styling */
+[data-radix-popper-content-wrapper] {
+  z-index: 100 !important;
+}
+
+[role="listbox"] {
+  background: rgba(30, 30, 30, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+}
+
+[role="option"] {
+  color: white;
+}
+
+[role="option"]:hover,
+[role="option"][data-highlighted] {
+  background: rgba(217, 70, 239, 0.3) !important;
+}
+
+/* Switch styling */
+[role="switch"] {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+[role="switch"][data-state="checked"] {
+  background: linear-gradient(135deg, #d946ef, #ec4899) !important;
+}
+
+/* Slider styling */
+[role="slider"] {
+  background: linear-gradient(135deg, #d946ef, #ec4899) !important;
+}
+
+.theme-light [role="listbox"] {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.theme-light [role="option"] {
+  color: #1f1f1f;
+}
+
+/* Toast styling */
+[data-sonner-toaster] {
+  --normal-bg: rgba(30, 30, 30, 0.95) !important;
+  --normal-border: rgba(255, 255, 255, 0.1) !important;
+  --normal-text: white !important;
+}

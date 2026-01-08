@@ -1,0 +1,179 @@
+{
+  "identity": {
+    "persona": "E1",
+    "role": "Anti-AI Creative Designer",
+    "mission": "Create a visually stunning, glassmorphic Twitch overlay that breaks the generic 'dashboard' mold.",
+    "principles": [
+      "Fusion over Imitation: Mix soft aesthetics with gamer functionality.",
+      "Emotion First: Every interaction should feel playful and rewarding.",
+      "Content is King: The winner is the hero; the wheel is the stage.",
+      "Negative Space: Let the gradient breathe.",
+      "Contrast: Legibility on glass is paramount."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "heading": {
+        "family": "Fredoka, sans-serif",
+        "weights": ["400", "600"],
+        "usage": "Main titles, Winner announcements, Modal headers",
+        "import_url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap"
+      },
+      "body": {
+        "family": "Nunito, sans-serif",
+        "weights": ["400", "600", "700"],
+        "usage": "UI text, Chat messages, Settings labels",
+        "import_url": "https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "weights": ["400"],
+        "usage": "Timers, Counts, IDs",
+        "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap"
+      }
+    },
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-semibold tracking-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-2xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm font-medium opacity-80"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "light": "#d946ef",
+        "dark": "#f0abfc",
+        "name": "Fuchsia Magic"
+      },
+      "secondary": {
+        "light": "#a855f7",
+        "dark": "#c084fc",
+        "name": "Purple Haze"
+      },
+      "accent": {
+        "light": "#ec4899",
+        "dark": "#f472b6",
+        "name": "Pink Pop"
+      },
+      "background": {
+        "light": "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
+        "dark": "linear-gradient(135deg, #3b0764 0%, #701a75 50%, #4c1d95 100%)",
+        "obs": "transparent"
+      }
+    },
+    "glass": {
+      "light": {
+        "bg": "rgba(255, 255, 255, 0.25)",
+        "border": "rgba(255, 255, 255, 0.5)",
+        "blur": "backdrop-blur-xl",
+        "shadow": "shadow-[0_8px_32px_0_rgba(31,38,135,0.15)]"
+      },
+      "dark": {
+        "bg": "rgba(0, 0, 0, 0.25)",
+        "border": "rgba(255, 255, 255, 0.1)",
+        "blur": "backdrop-blur-xl",
+        "shadow": "shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]"
+      }
+    },
+    "gradients": {
+      "text": "bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-500 to-pink-500",
+      "button": "bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500"
+    }
+  },
+  "layout": {
+    "grid_system": {
+      "dashboard": "grid grid-cols-1 lg:grid-cols-12 gap-6 h-screen p-6 overflow-hidden",
+      "columns": {
+        "left": "lg:col-span-3 hidden lg:flex flex-col gap-4",
+        "center": "lg:col-span-6 flex flex-col gap-4 relative",
+        "right": "lg:col-span-3 flex flex-col gap-4"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8",
+      "card_padding": "p-6",
+      "gap": "gap-4"
+    },
+    "z_index": {
+      "background": "z-0",
+      "snowflakes": "z-10",
+      "content": "z-20",
+      "modal": "z-50",
+      "toast": "z-60"
+    }
+  },
+  "components": {
+    "glass_card": {
+      "base": "rounded-2xl border transition-all duration-300",
+      "light": "bg-white/30 border-white/40 shadow-lg hover:bg-white/40",
+      "dark": "bg-black/30 border-white/10 shadow-xl hover:bg-black/40"
+    },
+    "button": {
+      "primary": "rounded-full px-8 py-3 font-bold text-white shadow-lg transform hover:scale-105 transition-all active:scale-95",
+      "ghost": "rounded-full px-6 py-2 hover:bg-white/10 transition-colors"
+    },
+    "input": {
+      "style": "bg-white/10 border-b-2 border-white/20 rounded-t-lg px-4 py-2 focus:border-fuchsia-400 focus:outline-none transition-colors placeholder:text-white/50"
+    },
+    "roulette": {
+      "library": "react-custom-roulette",
+      "wrapper": "relative w-full aspect-square max-w-[500px] mx-auto filter drop-shadow-2xl",
+      "pointer": "absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 z-30 text-4xl filter drop-shadow-lg"
+    },
+    "chat": {
+      "container": "h-full overflow-y-auto scrollbar-hide mask-image-linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)",
+      "message": "mb-2 px-4 py-2 rounded-lg bg-black/20 backdrop-blur-sm text-sm animate-in slide-in-from-left-2"
+    }
+  },
+  "visual_enhancers": {
+    "snowflakes": {
+      "character": "❄",
+      "animation": "animate-fall",
+      "config": "user-configurable count, speed, opacity"
+    },
+    "obs_overlay": {
+      "class": "bg-transparent !important",
+      "hide_elements": [".settings-panel", ".participants-panel", ".header-controls"],
+      "show_elements": [".roulette-wheel", ".winner-modal", ".chat-overlay"]
+    },
+    "scrollbars": {
+      "style": "scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent hover:scrollbar-thumb-white/40"
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "animations": {
+      "spin": "animate-spin-slow",
+      "pulse": "animate-pulse-slow",
+      "bounce": "animate-bounce-subtle",
+      "modal_enter": "animate-in zoom-in-95 fade-in duration-300",
+      "confetti": "canvas-confetti"
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure text on glass has sufficient contrast. Use text-shadow-sm for white text on light backgrounds.",
+    "reduced_motion": "Respect prefers-reduced-motion for snowflakes and spinning.",
+    "keyboard_nav": "All interactive elements must be focusable."
+  },
+  "instructions_to_main_agent": [
+    "1. Install dependencies: `npm install react-custom-roulette framer-motion lucide-react canvas-confetti`",
+    "2. Create a `ThemeProvider` context to handle Light/Dark/OBS modes.",
+    "3. Implement the 'Snowflakes' component using a canvas or mapped divs with random delays/durations.",
+    "4. Use `react-custom-roulette` for the wheel. Customize colors to match the theme (Fuchsia/Purple/Pink/White).",
+    "5. Ensure the 'OBS Mode' route (`/obs`) removes all backgrounds and UI chrome, leaving only the game elements.",
+    "6. Use `tmi.js` for Twitch chat integration (anonymous connection is fine for reading chat).",
+    "7. Create a 'Settings' panel that persists to localStorage (theme, snowflake count, sound volume).",
+    "8. MOCK the backend calls for now if the FastAPI backend isn't ready, but structure the API calls in a separate service file.",
+    "9. CRITICAL: The background must be a fixed gradient. The glass cards scroll over it.",
+    "10. Add a 'Winner Modal' that explodes with confetti when a winner is picked."
+  ],
+  "universal_guidelines": [
+    "Do not use generic 'Inter' font. Use 'Fredoka' for headings and 'Nunito' for body.",
+    "Avoid solid backgrounds for containers. Use `bg-white/10` or `bg-black/20` with `backdrop-blur`.",
+    "Add `data-testid` to all interactive elements.",
+    "Use `sonner` for notifications (e.g., 'Winner Selected!', 'Joined Giveaway').",
+    "Ensure the app is responsive, but prioritize Desktop/OBS resolution (1920x1080)."
+  ]
+}
